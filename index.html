@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI or Real</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+
+  <style>
+    #id-popup {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.4);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+
+    #id-popup .popup-box {
+      background: white;
+      padding: 30px 40px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      text-align: center;
+    }
+
+    #id-popup input {
+      padding: 8px 12px;
+      width: 200px;
+      font-size: 14px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    #id-popup button {
+      margin-top: 12px;
+      padding: 8px 16px;
+      background: #4A90E2;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .floating-export {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      padding: 10px 18px;
+      font-size: 16px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      cursor: pointer;
+      z-index: 999;
+      border: none;
+      transition: transform 0.2s ease;
+    }
+
+    .floating-export:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body class="home-bg">
+
+  <div class="home-overlay"></div>
+
+  <!-- ID 输入弹窗 -->
+  <div id="id-popup">
+    <div class="popup-box">
+      <h3>请输入你的实验 ID</h3>
+      <input type="text" id="popup-id-input" placeholder="如：ID001">
+      <br>
+      <button onclick="submitUserId()">确认</button>
+    </div>
+  </div>
+
+  <div class="home-container">
+    <h1 class="home-title">AI or Real</h1>
+
+    <div class="home-card">
+      <h2 class="card-title">这是一个能够判定图像是AI生成还是真实的网页</h2>
+      <p class="card-subtitle">请选择你的体验模式</p>
+
+      <div class="home-btns">
+        <button onclick="location.href='no-explanation.html'">无解释版</button>
+        <button onclick="location.href='with-explanation.html'">混合解释版</button>
+        <button onclick="location.href='image-explanation.html'">图像解释</button>
+        <button onclick="location.href='text-explanation.html'">文字解释</button>
+      </div>
+    </div>
+  </div>
+
+  <button class="floating-export" onclick="downloadAllAnswerLogs()">导出你的答题记录</button>
+
+  <script>
+    const idPopup = document.getElementById("id-popup");
+
+    const hasEnteredThisSession = sessionStorage.getItem("hasEnteredId");
+
+    if (!hasEnteredThisSession) {
+      idPopup.style.display = "flex";
+    }
+
+    function submitUserId() {
+      const input = document.getElementById("popup-id-input").value.trim();
+
+      if (!input) {
+        alert("请输入有效的实验 ID");
+        return;
+      }
+
+      // 保存实验 ID（全局用）
+      localStorage.setItem("userId", input);
+      // 会话内标记为“已输入”
+      sessionStorage.setItem("hasEnteredId", "true");
+
+      idPopup.style.display = "none";
+    }
+
+    function downloadAllAnswerLogs() {
+      const userId = localStorage.getItem("userId");
+
+      if (!userId) {
+        alert("尚未输入实验 ID");
+        return;
+      }
+
+      const answers = JSON.parse(localStorage.getItem("answerLogs")) || {};
+      const userLogs = answers[userId];
+
+      if (!userLogs || userLogs.length === 0) {
+        alert("当前 ID 暂无答题记录");
+        return;
+      }
+
+      const blob = new Blob([JSON.stringify(userLogs, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `${userId}-answers.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+  </script>
+
+</body>
+</html>

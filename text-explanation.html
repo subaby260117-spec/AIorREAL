@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>文字解释</title>
+  <link rel="stylesheet" href="./css/text-explanation.css">
+</head>
+<body>
+
+<!-- 自定义图片选择弹窗 -->
+<div id="te-image-selector" class="te-image-selector" style="display: none;">
+  <div class="te-image-selector-content">
+    <h3>请选择一张图片进行判定</h3>
+    <div class="te-image-list" id="te-image-list"></div>
+    <button onclick="closeImageSelector()">关闭</button>
+  </div>
+</div>
+
+  <a class="te-back-link" href="index.html">← 返回首页</a>
+
+  <div class="te-wrapper">
+
+    <!-- 左侧上传 & 判定区域 -->
+    <div class="te-card-outer">
+      <div class="te-card-inner">
+        <p class="te-upload-tip">请输入图片进行判定</p>
+        <div class="te-upload-box" id="te-upload-box">+</div>
+        <input type="file" id="te-file-input" accept="image/*" style="display: none;">
+        <div class="te-image-preview" id="te-image-preview"></div>
+      </div>
+
+      <div class="te-start-btn-container">
+        <button class="te-start-btn" id="te-start-btn">开始判定</button>
+      </div>
+
+      <div class="te-result" id="te-result" style="display: none;"></div>
+    </div>
+
+    <!-- 右侧文字解释区域 -->
+    <div class="te-explanation-card">
+      <div class="te-explanation-title">文字解释</div>
+      <div class="te-explanation-content" id="te-text-explanation">
+        <div class="te-placeholder-tip">上传并判定后将展示模型的文字解释</div>
+      </div>
+    </div>
+
+    <!-- 问答栏 -->
+    <div class="te-question-box" id="te-question-box" style="display: none;" >
+      <p class="te-question-title">你认为该图片是AI生成的，还是真实的？</p>
+      <div class="te-options">
+        <button onclick="teChooseAnswer('AI')">AI</button>
+        <button onclick="teChooseAnswer('真实')">真实</button>
+        <button onclick="teChooseAnswer('无法判定')">无法判定</button>
+      </div>
+
+      <!-- ✅ 新增：问答栏内部的“下一张占位区” -->
+      <div class="te-next-slot">
+        <div class="te-next-button" id="te-next-button" style="display: none;">
+           <button onclick="teLoadNextImage()">下一张图片</button>
+        </div>
+      </div>
+    </div>
+
+  <script src="./js/text-explanation.js"></script>
+</body>
+</html>

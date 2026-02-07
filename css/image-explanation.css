@@ -1,0 +1,390 @@
+/* ===== 页面背景 ===== */
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", sans-serif;
+  min-height: 100vh;
+}
+
+body {
+  background: url('../assets/2bg.jpg') no-repeat center center / cover;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 顶级容器：上下结构（内容 + 结果 + 问答） */
+.ie-page {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; 
+  align-items: center;
+}
+
+
+/* 返回首页 */
+.ie-back-link {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  font-size: 18px;
+  font-weight: bold;
+  color: #333;
+  text-decoration: none;
+}
+.ie-back-link:hover {
+  text-decoration: underline;
+}
+
+/* ===== 主体两栏容器 ===== */
+.ie-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  margin-top: 80px;
+  flex-wrap: wrap;
+}
+
+/* ===== 上传卡片 ===== */
+.ie-upload-card {
+  width: 520px;
+  height: 420px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 14px 36px rgba(0,0,0,0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 40px;
+}
+
+.ie-upload-inner {
+  width: 90%;
+  height: 75%;
+  background: #f9f9f9;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.ie-upload-tip {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 14px;
+}
+
+.ie-upload-box {
+  width: 80px;
+  height: 80px;
+  border: 2px dashed #999;
+  border-radius: 12px;
+  font-size: 36px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+
+.ie-image-preview img {
+  max-width: 100%;
+  max-height: 260px;
+  margin-top: 10px;
+  border-radius: 12px;
+}
+
+.ie-start-btn-container{
+  margin-top: 20px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+
+.ie-start-btn {
+  width: 300px;
+  height: 44px;
+  border-radius: 12px;
+  border: none;
+  font-size: 16px;
+  font-weight: 600;
+  color: white;
+  background: linear-gradient(#a3bed3, #7da3c3);
+  cursor: pointer;
+}
+
+/* ===== 图像解释卡片 ===== */
+.ie-explain-card {
+  width: 480px;
+  height: 420px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 14px 36px rgba(0,0,0,0.12);
+  padding: 20px;
+}
+
+.ie-explain-title {
+  text-align: center;
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.ie-explain-content {
+  height: 330px;
+  background: #f5f5f5;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 12px;                /* 图片和说明之间的距离 */
+ overflow: visible;        /* ✅ 不要 hidden */
+}
+
+.ie-explain-content img {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 12px;
+}
+
+/* ===== 判定结果 ===== */
+.ie-result {
+  display: inline-block;        /* 🔴 关键：不再是整行块 */
+  max-width: 100%;              /* 🔒 不允许超过卡片 */
+  box-sizing: border-box;
+
+  margin: 14px auto 0;          /* 居中 + 与按钮留间距 */
+  padding: 10px 16px;
+
+  background: #ffffff;
+  border-radius: 10px;
+
+  font-size: 14px;
+  text-align: center;
+  white-space: nowrap;          /* 防止被拉成两行 */
+}
+
+
+
+/* ===== 问答栏 ===== */
+.ie-question-box {
+  background: white;
+  padding: 20px 30px;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  margin: 20px auto 80px; /* 上方40px，底部80px，避免贴底 */
+  max-width: 400px;
+}
+
+.ie-choice-buttons button {
+  margin: 0 10px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: bold;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  box-shadow:
+     0 2px 6px rgba(0, 0, 0, 0.1),
+     inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  background-color: #f0f0f0;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.ie-choice-buttons button:hover {
+  background-color: #e0e0e0;
+  transform: translateY(-2px);
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.ie-choice-buttons button:active {
+  transform: translateY(0);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== image-explanation 下一张图片按钮 ===== */
+
+.ie-next-button {
+  margin-top: 14px;
+  text-align: center;
+}
+
+.ie-next-button button {
+  padding: 6px 26px;
+  font-size: 12px;
+  color: #ffffff;
+
+  background: linear-gradient(
+    145deg,
+    #a4b0c2,
+    #7c8aa1
+  );
+
+  border: none;
+  border-radius: 28px;
+
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.25),
+    inset 0 1px 1px rgba(255, 255, 255, 0.35);
+
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.ie-next-button button:hover {
+  background: linear-gradient(
+    145deg,
+    #7c8aa1,
+    #a4b0c2
+  );
+
+  transform: translateY(-1px);
+  box-shadow:
+    0 4px 8px rgba(0, 0, 0, 0.3),
+    inset 0 1px 1px rgba(255, 255, 255, 0.25);
+}
+
+.ie-image-selector {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.ie-image-selector-content {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  max-width: 600px;
+  width: 90%;
+  text-align: center;
+  max-height: 260px;
+}
+
+.ie-image-list {
+  display: flex;
+  flex-direction: row;
+  gap: 14px;
+
+  overflow-x: auto;        /* 横向滚动 */
+  overflow-y: hidden;
+
+  padding: 12px 10px;
+  justify-content: flex-start;
+}
+
+.ie-image-list img {
+  width: 120px;
+  height: 80px;
+  object-fit: cover;
+
+  border-radius: 10px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  flex-shrink: 0;          /* 防止被压缩 */
+}
+
+
+.ie-image-list img:hover {
+  border-color: #007BFF;
+}
+
+.ie-upload-card {
+  position: relative;
+}
+
+.ie-result {
+  width: 80%;
+  margin: 14px auto 24px;;     /* 居中 + 与按钮拉开距离 */
+  padding: 10px 16px;
+
+  background: #ffffff;
+  border-radius: 12px;
+
+  box-shadow: 0 6px 16px rgba(0,0,0,0.12);  /* ✅ 立体感关键 */
+
+  font-size: 14px;
+  font-weight: bold;
+  color: #222;
+  text-align: center;
+
+  box-sizing: border-box;
+}
+
+.ie-heatmap-legend {
+  margin-top: 14px;
+  padding: 12px 16px;
+
+  background: #f7f9fb;
+  border-radius: 10px;
+
+  font-size: 13px;
+  color: #333;
+}
+
+.ie-heatmap-legend .legend-title {
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.ie-heatmap-legend ul {
+  list-style: none;
+  padding: 0;
+  margin: 6px 0;
+}
+
+.ie-heatmap-legend li {
+  display: flex;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.legend-color {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  margin-right: 8px;
+}
+
+.legend-color.high {
+  background: linear-gradient(45deg, #ff6a00, #ff0000);
+}
+
+.legend-color.mid {
+  background: linear-gradient(45deg, #ffd000, #6bcf63);
+}
+
+.legend-color.low {
+  background: linear-gradient(45deg, #2c7be5, #4facfe);
+}
+
+.legend-note {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #666;
+}
+.ie-heatmap-inline-legend {
+ width: 100%;
+  font-size: 13px;
+  color: #555;
+  line-height: 1.6;
+}
+
+.ie-heatmap-inline-legend p {
+  margin: 0;
+  text-align: left;
+}
+

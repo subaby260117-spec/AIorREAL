@@ -1,0 +1,844 @@
+/* === 基础复位 === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body, html {
+  width: 100%;
+  height: 100%;
+  font-family: 'Segoe UI', sans-serif;
+  overflow-x: hidden;
+}
+
+/* === 背景 === */
+.home-bg {
+  background: url(../assets/index-bg.jpg) no-repeat center center / cover;
+  position: relative;
+}
+
+
+
+/* === 容器 === */
+.home-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: start;
+  padding-top: 200px;
+}
+
+/* === 顶部大标题 === */
+.home-title {
+  font-size: 6rem;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900;
+  background: linear-gradient(
+    to top,
+    #75c5e9,
+    #5aa4c6,
+    #357694,
+    #114055
+  );
+  background-clip: text;
+  color: transparent;
+/* 立体阴影 */
+  text-shadow:
+    2px 4px 8px rgba(0,0,60,0.4),
+    1px 2px 4px rgba(0,0,60,0.3);
+  animation: fadeInTitle 2s ease-out forwards;
+  margin-bottom: 20px
+}
+
+/* 顶部文字淡入动效 */
+@keyframes fadeInTitle {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* === 卡片样式 === */
+.home-card {
+  margin-top: 80px;
+  width:  fit-content;
+  background: rgba(255, 255, 255, 0.98);
+  border-radius: 18px;
+  padding: 32px 48px
+;
+  /* 更强立体感阴影 */
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.12),
+    0 12px 40px rgba(0, 0, 0, 0.08);
+  position: relative;
+}
+
+.home-card::after {
+  content: "";
+  position: absolute;
+  bottom: -15px;
+  left: 5%;
+  width: 90%;
+  height: 24px;
+  background: rgba(0,0,0,0.12);
+  filter: blur(8px);
+  border-radius: 50%;
+}
+
+/* 标题 */
+.card-title {
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 14px;
+}
+.card-subtitle {
+  font-size: 1rem;
+  color: #555;
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+/* === 按钮样式 === */
+.home-btns {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+}
+
+.home-btns button {
+  padding: 12px 30px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 32px;
+  cursor: pointer;
+
+ /* 蓝银渐变背景 */
+  background: linear-gradient(145deg, #a3c4d7, #d9dde2);
+  color: #0a1a33;
+  box-shadow:
+    0 3px 6px rgba(0,0,0,0.15),
+    inset 0 1px 2px rgba(255,255,255,0.6);
+  transition: transform 0.14s ease,
+              background 0.28s ease;
+}
+
+/* 点击反馈动效 */
+.home-btns button:active {
+  transform: scale(0.94);
+  background: linear-gradient(145deg, #93b8cf, #cdd3da);
+}
+.home-btns button:hover {
+  background: linear-gradient(145deg, #8fb7cd, #c7cfd9);
+}
+
+/* ============= 响应式规则 ============= */
+@media screen and (max-width: 840px) {
+  .home-title {
+    font-size: 3.4rem;
+  }
+  .home-card {
+    width: 85%;
+    padding: 24px;
+  }
+  .home-btns button {
+    padding: 10px 24px;
+    font-size: 14px;
+  }
+}
+/* ======以下是no explanation页面========== */
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: url(../assets/2bg.jpg) no-repeat center center / cover;
+  background-attachment: fixed;
+}
+
+/* 整体布局容器 */
+.ne-wrapper {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 返回首页（左上角） */
+.ne-back-link {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  font-size: 20px;
+  font-weight: bold;
+  color: #333;
+  text-decoration: none;
+}
+.ne-back-link:hover {
+  text-decoration: underline;
+}
+
+/* ================== 外层白卡片 ================== */
+
+.ne-card-outer {
+  position: relative;
+  width: 520px;               /* 外卡宽度更大 */
+  height: 420px;              /* 外卡高度大、整体居中 */
+  background: white;
+  border-radius: 20px;
+  padding-top: 40px;          /* 顶部留白 */
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+/* ================== 浅灰卡片 ================== */
+
+.ne-card-inner {
+  width: 90%;
+  height: 78%;              /* 占据白卡上部黄框比例 */
+  background: #f9f9f9;       /* 浅灰背景 */
+  border-radius: 16px;
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.04);
+  padding-top: 20px;
+  text-align: center;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;     /* 水平居中 */
+  justify-content: center; /* 垂直居中 */
+  text-align: center;
+}
+
+
+/* 上传区域（灰卡内）
+.ne-upload-box {
+  width: 80px;
+  height: 80px;
+  font-size: 36px;
+  border-radius: 12px;
+  border: 2px dashed #999;
+  color: #666;
+  background: #f0f0f0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 18px auto 0;
+  cursor: pointer;
+}
+.ne-upload-box:hover {
+  background: #e0e0e0;
+}
+
+/* 图片预览 */
+.ne-image-preview img {
+  max-width: 100%;
+  max-height: 290px;
+  border-radius: 12px;
+  margin-top: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* ================== 开始判定按钮 ================== */
+/* 红色框区域 */
+.ne-start-btn-container {
+  margin-top: 18px;
+  width: 100%;
+  text-align: center;
+}
+
+.ne-start-btn {
+  width: 70%;
+  height: 44px;
+  font-size: 16px;
+  font-weight: 600;
+  color: white;
+  background: linear-gradient(to bottom, #a3bed3, #7da3c3);
+  border: none;
+  border-radius: 12px;
+  box-shadow:
+    0 4px 8px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+.ne-start-btn:hover {
+  background: linear-gradient(to bottom, #8fafc5, #6992b5);
+}
+
+/* ================== 后续问答区域（隐藏或显示） ================== */
+/* ================== no-explanation 问答栏（固定底部） ================== */
+
+.ne-question-box-fixed {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: white;
+  padding: 20px 30px;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  z-index: 10;
+}
+
+.ne-question-title {
+  font-size: 16px;
+  margin-bottom: 12px;
+  font-weight: bold;
+  color: #333;
+}
+
+.ne-options button {
+  margin: 0 10px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: bold;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  background-color: #f0f0f0;
+  box-shadow:
+    0 2px 6px rgba(0,0,0,0.1),
+    inset 0 1px 0 rgba(255,255,255,0.6);
+  transition: all 0.2s ease-in-out;
+}
+
+.ne-options button:hover {
+  background-color: #e0e0e0;
+  transform: translateY(-2px);
+}
+
+.ne-options button:active {
+  transform: translateY(0);
+}
+
+
+/* ===============以下是with explanation页面================ */
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: url('../assets/2bg.jpg') no-repeat center center / cover;
+}
+
+/* 返回按钮 */
+.we-back-link {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  font-size: 22px;
+  font-weight: bold;
+  color: #333;
+  text-decoration: none;
+  z-index: 10;
+}
+.we-back-link:hover {
+  text-decoration: underline;
+}
+
+/* 整体布局 */
+.we-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 60px;
+  padding: 60px;
+  min-height: 100vh;
+  padding-bottom: 180px; /* ✅ 给问答栏让位 */
+}
+
+/* 上传区样式 */
+.we-card-outer {
+  width: 520px;
+  height: 420px;
+  background: white;
+  border-radius: 20px;
+  padding-top: 40px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.we-card-inner {
+  width: 90%;
+  height: 78%;
+  background: #f9f9f9;
+  border-radius: 16px;
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.04);
+  padding-top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.we-upload-tip {
+  font-size: 18px;
+  font-weight: bold;
+  color: #333;
+}
+
+.we-upload-box {
+  width: 80px;
+  height: 80px;
+  font-size: 36px;
+  border-radius: 12px;
+  border: 2px dashed #999;
+  color: #666;
+  background: #f0f0f0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 18px auto 0;
+  cursor: pointer;
+}
+.we-upload-box:hover {
+  background: #e0e0e0;
+}
+
+.we-start-btn-container {
+  margin-top: 18px;
+  width: 100%;
+  text-align: center;
+}
+.we-start-btn {
+  width: 70%;
+  height: 44px;
+  font-size: 16px;
+  font-weight: 600;
+  color: white;
+  background: linear-gradient(to bottom, #a3bed3, #7da3c3);
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12),
+              inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  transition: 0.2s ease;
+  justify-content: center；
+}
+.we-start-btn:hover {
+  background: linear-gradient(to bottom, #8fafc5, #6992b5);
+}
+
+/* 解释模块 */
+.we-explain-container {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.we-explain-card {
+  width: 480px;
+  height: 300px;
+  background: white;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+}
+
+.we-explain-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: #444;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.we-explain-content {
+  background: #f4f4f4;
+  flex: 1;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 10px;
+  font-size: 14px;
+  color: #333;
+}
+
+/* 判定结果 */
+.we-result {
+  width: 80%;
+  margin-top: 12px;
+  padding: 10px 16px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+  font-size: 14px;
+  font-weight: bold;
+  color: #222;
+  text-align: center;
+}
+
+
+
+/* 问答栏整体 */
+.we-question-box {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: white;
+  padding: 20px 30px;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  z-index: 10;
+}
+
+/* 提问文字 */
+.we-question-title {
+  font-size: 16px;
+  margin-bottom: 12px;
+  font-weight: bold;
+  color: #333;
+}
+
+/* 按钮组 */
+.we-options button {
+  margin: 0 10px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: bold;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  background-color: #f0f0f0;
+  transition: all 0.2s ease-in-out;
+}
+.we-options button:hover {
+  background-color: #e0e0e0;
+  transform: translateY(-2px);
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+.we-options button:active {
+  transform: translateY(0);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* ===== with-explanation 下一张图片按钮 ===== */
+
+.we-next-button {
+  margin-top: 14px;
+  text-align: center;
+}
+
+.we-next-button button {
+  padding: 6px 26px;
+  font-size: 12px;
+  color: #ffffff;
+
+  background: linear-gradient(
+    145deg,
+    #a5b1c4,
+    #7d8ca4
+  );
+
+  border: none;
+  border-radius: 28px;
+
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.25),
+    inset 0 1px 1px rgba(255, 255, 255, 0.35);
+
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.we-next-button button:hover {
+  background: linear-gradient(
+    145deg,
+    #7d8ca4,
+    #a5b1c4
+  );
+
+  transform: translateY(-1px);
+  box-shadow:
+    0 4px 8px rgba(0, 0, 0, 0.3),
+    inset 0 1px 1px rgba(255, 255, 255, 0.25);
+}
+
+/* ===== no-explanation 下一张图片按钮 ===== */
+
+.ne-next-button {
+  margin-top: 14px;
+  text-align: center;
+}
+
+.ne-next-button button {
+  padding: 6px 26px;
+  font-size: 12px;
+  color: #ffffff;
+
+  background: linear-gradient(
+    145deg,
+    #a5b1c4,
+    #7d8ca4
+  );
+
+  border: none;
+  border-radius: 28px;
+
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.25),
+    inset 0 1px 1px rgba(255, 255, 255, 0.35);
+
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.ne-next-button button:hover {
+  background: linear-gradient(
+    145deg,
+    #7d8ca4,
+    #a5b1c4
+  );
+
+  transform: translateY(-1px);
+  box-shadow:
+    0 4px 8px rgba(0, 0, 0, 0.3),
+    inset 0 1px 1px rgba(255, 255, 255, 0.25);
+}
+
+.id-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.id-modal-content {
+  background-color: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.3);
+  text-align: center;
+}
+.id-modal-content input {
+  padding: 8px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  width: 200px;
+}
+.id-modal-content button {
+  padding: 8px 16px;
+  background-color: #3478f6;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.floating-export-btn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: white;
+  padding: 12px 18px;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+  font-size: 16px;
+  border: none;
+  cursor: pointer;
+  z-index: 999;
+  font-weight: bold;
+  transition: transform 0.2s ease;
+}
+.floating-export-btn:hover {
+  transform: translateY(-2px);
+}
+
+.we-image-selector {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.we-image-selector-content {
+  background: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  max-width: 600px;
+  width: 90%;
+  text-align: center;
+}
+
+.we-image-list {
+  display: flex;              /* 横向排列 */
+  flex-direction: row;
+  gap: 16px;
+
+  max-width: 100%;
+  overflow-x: auto;           /* ✅ 横向滚动 */
+  overflow-y: hidden;
+
+  padding: 10px 0;
+  justify-content: flex-start;
+}
+
+.we-image-list img {
+  width: 120px;               /* 固定宽度 */
+  height: 80px;               /* 长条感 */
+  object-fit: cover;
+  border-radius: 8px;
+  cursor: pointer;
+
+  flex-shrink: 0;             /* ✅ 不被压缩 */
+  border: 2px solid transparent;
+}
+
+.we-image-list img:hover {
+  border-color: #3478f6;
+}
+
+#we-text-explain {
+  text-align: left;
+}
+
+
+#we-img-explain img {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 12px;
+  object-fit: contain;
+}
+
+#we-start-btn {
+  display: inline-block;
+  margin: 0 auto; /* 双保险 */
+}
+
+#we-img-explain {
+  width: 100%;
+  height: 200px;  /* ✅ 设置合适高度，或你自定义 */
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ===== 上传图片预览区（with-explanation） ===== */
+.we-image-preview {
+  width: 100%;
+  height: 220px;              /* ✅ 固定高度 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;           /* ✅ 防止图片溢出 */
+}
+
+.we-image-preview img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;        /* ✅ 和图像解释区一致 */
+  border-radius: 12px;
+}
+
+
+/* ===== 图片解释：热力图颜色说明 ===== */
+.we-explain-content {
+  display: flex;
+  flex-direction: column;   /* 🔴 关键：允许上下排 */
+  align-items: center;
+}
+
+.we-heatmap-legend {
+  width: 100%;
+  margin-top: 10px;
+
+  font-size: 13px;
+  color: #555;
+  line-height: 1.6;
+}
+
+.we-heatmap-legend p {
+  margin: 0;
+  text-align: left;
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+}
+
+
+/* ✅ 灰框只负责热力图，不要被 legend 撑开 */
+.we-explain-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== 图片解释下方 legend：强制一行 ===== */
+
+.we-heatmap-legend {
+  width: 100%;
+  margin-top: 10px;
+  padding: 0 24px;
+  box-sizing: border-box;
+  font-size: 13px;
+  color: #555;
+}
+
+.we-heatmap-legend p {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;   /* 🔴 不再用 space-between */
+  gap: 20px;                 /* 手动控制间距 */
+  white-space: nowrap;       /* 🔴 强制一行 */
+  overflow: hidden;          /* 防止被撑爆 */
+}
+
+/* 单个 legend 项 */
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;            /* 🔴 绝不压缩换行 */
+}
+
+/* 圆点 */
+.legend-color {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.legend-color.high { background: #ff4d4f; }
+.legend-color.mid  { background: #fadb14; }
+.legend-color.low  { background: #1890ff; }
